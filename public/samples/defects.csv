@@ -1,0 +1,11 @@
+bug_id,module,title,severity,status,req_ids,test_ids
+BUG-71,Login,Error message overlaps the password field,Minor,Fixed,REQ-101,TC-1002
+BUG-73,Login,Expired reset link is still accepted,Major,Open,REQ-103,TC-1006
+BUG-74,Payments,UPI timeout leaves the order pending,Major,Open,REQ-202,TC-2004
+BUG-75,Payments,Receipt PDF download blocked by pop-up blocker,Minor,Deferred,REQ-204,TC-2007
+BUG-76,Payments,3-D Secure page is intermittently blank,Major,Fixed,REQ-201,TC-2001
+BUG-77,Refunds,Refund to UPI fails with error 502,Critical,Open,REQ-301,TC-3002
+BUG-78,Accounts,Personal data remains in order exports after deletion,Major,Open,REQ-602,TC-6003
+BUG-79,Cart,Cart badge count is off by one,Minor,Closed,REQ-401,TC-4006
+BUG-80,Notifications,Confirmation email delayed up to 3 minutes,Minor,Open,REQ-501,TC-5001
+BUG-81,Refunds,Partial refund rounds the amount incorrectly,Major,Open,REQ-302,

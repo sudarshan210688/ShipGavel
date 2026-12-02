@@ -1,0 +1,21 @@
+req_id,module,title,description,priority
+REQ-101,Login,Login with email and password,"Registered users sign in with email and password; errors do not reveal which field is wrong.",P1
+REQ-102,Login,Lock account after 3 failed attempts,"After three wrong passwords the account is locked for 30 minutes.",P1
+REQ-103,Login,Password reset link expires in 15 minutes,"Reset links stop working 15 minutes after they are sent.",P2
+REQ-104,Login,Two-factor login with SMS one-time code,"Users who enable two-factor sign-in must enter a 6-digit code sent by SMS.",P1
+REQ-201,Payments,Pay by card with 3-D Secure,"Card payments go through the 3-D Secure challenge before confirmation.",P1
+REQ-202,Payments,Pay by UPI,"Customers can pay with a UPI ID; timeouts leave no pending charge.",P1
+REQ-203,Payments,Save card for future payments,"A card can be saved (tokenised) and offered at the next checkout.",P2
+REQ-204,Payments,Show payment receipt with transaction ID,"The receipt shows the transaction ID and can be downloaded.",P2
+REQ-301,Refunds,Refund to original payment method within 5 working days,"Refunds go back to the original card or UPI ID within 5 working days.",P1
+REQ-302,Refunds,Partial refund for a single item,"Support can refund one item of a multi-item order.",P2
+REQ-303,Refunds,Refund status visible in order history,"Order history shows Requested, Processing or Refunded.",P3
+REQ-401,Cart,Add and remove items in cart,"Items can be added and removed; the cart total updates immediately.",P1
+REQ-402,Cart,Maximum 10 items per order,"An order cannot contain more than 10 items.",P2
+REQ-403,Cart,Apply discount coupon at checkout,"A valid coupon code reduces the order total before payment.",P2
+REQ-404,Cart,Cart persists after logout,"Cart contents are restored when the user signs in again.",P3
+REQ-501,Notifications,Email order confirmation within 1 minute,"An order confirmation email is sent within one minute of payment.",P2
+REQ-502,Notifications,SMS alert when a refund is processed,"An SMS with the refund amount is sent when the refund completes.",P3
+REQ-503,Notifications,Push notification opt-out in settings,"Users can turn off push notifications in settings.",P3
+REQ-601,Accounts,Update profile name and phone,"Users can change their display name and phone number.",P3
+REQ-602,Accounts,Delete account and personal data on request,"Account deletion removes personal data within 30 days.",P1

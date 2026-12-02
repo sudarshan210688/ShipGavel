@@ -1,0 +1,41 @@
+test_id,req_ids,module,title,type,status,last_run,flaky
+TC-1001,REQ-101,Login,Login succeeds with valid email and password,auto,Pass,2026-11-28,N
+TC-1002,REQ-101,Login,Login with wrong password shows a generic error,auto,Pass,2026-11-28,N
+TC-1003,REQ-102,Login,Account locks after 3 failed attempts,auto,Pass,2026-11-28,N
+TC-1004,REQ-102,Login,Locked account unlocks after 30 minutes,manual,Pass,2026-11-27,N
+TC-1005,REQ-103,Login,Reset link works within 15 minutes,manual,Pass,2026-11-27,N
+TC-1006,REQ-103,Login,Reset link rejected after 15 minutes,auto,Fail,2026-11-28,N
+TC-1007,REQ-101,Login,Login page loads in under 2 seconds,auto,Pass,2026-11-28,N
+TC-1008,REQ-101,Login,Remember me keeps the session for 7 days,auto,Pass,2026-11-28,Y
+TC-2001,REQ-201,Payments,Card payment with 3-D Secure succeeds,auto,Pass,2026-11-28,Y
+TC-2002,REQ-201,Payments,Declined card shows a retry option,auto,Pass,2026-11-28,N
+TC-2003,REQ-202,Payments,UPI payment succeeds,auto,Pass,2026-11-28,N
+TC-2004,REQ-202,Payments,UPI payment timeout leaves no pending charge,auto,Fail,2026-11-28,Y
+TC-2005,REQ-203,Payments,Saved card is offered at next checkout,manual,Pass,2026-11-26,N
+TC-2006,REQ-204,Payments,Receipt shows the transaction ID,auto,Pass,2026-11-28,N
+TC-2007,REQ-204,Payments,Receipt can be downloaded as PDF,manual,Blocked,2026-11-27,N
+TC-2008,REQ-201,Payments,Card number is masked on the review page,auto,Pass,2026-11-28,N
+TC-2009,REQ-202,Payments,UPI ID format is validated,auto,Pass,2026-11-28,N
+TC-3001,REQ-301,Refunds,Refund to card completes,auto,Pass,2026-11-28,N
+TC-3002,REQ-301,Refunds,Refund to UPI completes,auto,Fail,2026-11-28,N
+TC-3003,REQ-302,Refunds,Partial refund for one item,manual,Pass,2026-11-26,N
+TC-3004,REQ-303,Refunds,Refund status shown in order history,manual,Pass,2026-11-26,N
+TC-3005,REQ-301,Refunds,Refund amount matches the original payment,auto,Pass,2026-11-28,N
+TC-4001,REQ-401,Cart,Add item to cart,auto,Pass,2026-11-28,N
+TC-4002,REQ-401,Cart,Remove item from cart,auto,Pass,2026-11-28,N
+TC-4003,REQ-402,Cart,Eleventh item is blocked with a message,auto,Pass,2026-11-28,N
+TC-4004,,Cart,Coupon code reduces the cart total,auto,Pass,2026-11-28,N
+TC-4005,REQ-404,Cart,Cart restored after logout and login,manual,Pass,2026-11-26,N
+TC-4006,REQ-401,Cart,Cart badge shows the item count,auto,Pass,2026-11-28,N
+TC-4007,REQ-402,Cart,Cart total recalculated after quantity change,auto,Pass,2026-11-28,N
+TC-5001,REQ-501,Notifications,Order confirmation email received,auto,Pass,2026-11-28,Y
+TC-5002,REQ-502,Notifications,Refund SMS is sent,manual,Not Run,,N
+TC-5003,REQ-502,Notifications,Refund SMS includes the amount,manual,Not Run,,N
+TC-5004,REQ-503,Notifications,Push opt-out stops notifications,manual,Pass,2026-11-26,N
+TC-5005,REQ-501,Notifications,Confirmation email contains the order summary,auto,Pass,2026-11-28,N
+TC-6001,REQ-601,Accounts,Update profile display name,auto,Pass,2026-11-28,N
+TC-6002,REQ-601,Accounts,Updated phone number is saved to the profile,manual,Pass,2026-11-26,N
+TC-6003,REQ-602,Accounts,Account deletion removes personal data,manual,Fail,2026-11-27,N
+TC-6004,REQ-602,Accounts,Deletion request sends a confirmation email,auto,Pass,2026-11-28,N
+TC-6005,REQ-602,Accounts,Deleted account cannot log in,auto,Not Run,,N
+TC-6006,REQ-601,Accounts,Profile changes are kept after refresh,auto,Pass,2026-11-28,N

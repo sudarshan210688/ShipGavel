@@ -1,0 +1,26 @@
+test_id,req_ids,module,title,type,status,last_run,flaky
+TC-001,REQ-001,Login,Sign in with email works,auto,Pass,2026-11-28,N
+TC-002,REQ-002,Login,Sign out from all devices works,auto,Pass,2026-11-28,N
+TC-003,REQ-003,Login,Remember me for 30 days works,auto,Pass,2026-11-28,N
+TC-004,REQ-004,Login,Change password works,auto,Pass,2026-11-28,N
+TC-005,REQ-005,Login,Show login history works,auto,Pass,2026-11-28,N
+TC-006,REQ-006,Payments,Pay by card works,auto,Pass,2026-11-28,N
+TC-007,REQ-007,Payments,Pay by UPI works,auto,Pass,2026-11-28,N
+TC-008,REQ-008,Payments,Pay by wallet works,auto,Pass,2026-11-28,N
+TC-009,REQ-009,Payments,Save card for later works,auto,Pass,2026-11-28,N
+TC-010,REQ-010,Payments,Show payment receipt works,auto,Pass,2026-11-28,N
+TC-011,REQ-011,Refunds,Full refund to card works,auto,Pass,2026-11-28,N
+TC-012,REQ-012,Refunds,Partial refund works,auto,Pass,2026-11-28,N
+TC-013,REQ-013,Refunds,Refund status page works,auto,Pass,2026-11-28,N
+TC-014,REQ-014,Refunds,Refund email works,auto,Pass,2026-11-28,N
+TC-015,REQ-015,Refunds,Refund to wallet works,auto,Pass,2026-11-28,N
+TC-016,REQ-016,Cart,Add item to cart works,auto,Pass,2026-11-28,N
+TC-017,REQ-017,Cart,Remove item from cart works,auto,Pass,2026-11-28,N
+TC-018,REQ-018,Cart,Apply coupon works,auto,Pass,2026-11-28,N
+TC-019,REQ-019,Cart,Cart total with tax works,auto,Pass,2026-11-28,N
+TC-020,REQ-020,Cart,Save cart for later works,auto,Pass,2026-11-28,N
+TC-021,REQ-021,Notifications,Order confirmation email works,auto,Pass,2026-11-28,N
+TC-022,REQ-022,Notifications,Shipping update SMS works,auto,Pass,2026-11-28,N
+TC-023,REQ-023,Notifications,Delivery notification works,auto,Pass,2026-11-28,N
+TC-024,REQ-024,Notifications,Price drop alert works,auto,Pass,2026-11-28,N
+TC-025,REQ-001,Login,Sign in with an expired session,auto,Fail,2026-11-28,N

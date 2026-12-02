@@ -1,0 +1,26 @@
+req_id,module,title,description,priority
+REQ-001,Login,Sign in with email,,P1
+REQ-002,Login,Sign out from all devices,,P2
+REQ-003,Login,Remember me for 30 days,,P2
+REQ-004,Login,Change password,,P2
+REQ-005,Login,Show login history,,P2
+REQ-006,Payments,Pay by card,,P1
+REQ-007,Payments,Pay by UPI,,P2
+REQ-008,Payments,Pay by wallet,,P2
+REQ-009,Payments,Save card for later,,P2
+REQ-010,Payments,Show payment receipt,,P2
+REQ-011,Refunds,Full refund to card,,P1
+REQ-012,Refunds,Partial refund,,P2
+REQ-013,Refunds,Refund status page,,P2
+REQ-014,Refunds,Refund email,,P2
+REQ-015,Refunds,Refund to wallet,,P2
+REQ-016,Cart,Add item to cart,,P1
+REQ-017,Cart,Remove item from cart,,P2
+REQ-018,Cart,Apply coupon,,P2
+REQ-019,Cart,Cart total with tax,,P2
+REQ-020,Cart,Save cart for later,,P2
+REQ-021,Notifications,Order confirmation email,,P1
+REQ-022,Notifications,Shipping update SMS,,P2
+REQ-023,Notifications,Delivery notification,,P2
+REQ-024,Notifications,Price drop alert,,P2
+REQ-025,Notifications,Weekly summary email,,P2

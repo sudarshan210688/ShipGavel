@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Courtroom theme — mirrors src/theme/tokens.ts */
+@theme {
+  --color-navy: #1F2A44;
+  --color-navy-deep: #141C30;
+  --color-brass: #B08D57;
+  --color-brass-light: #D9C29A;
+  --color-parchment: #FAF7F0;
+  --color-line: #E7DFCF;
+  --color-muted: #4B5563;
+  --color-ink: #1E1E1E;
+  --color-verdict-go: #2E7D4F;
+  --color-verdict-conditional: #8A5A12;
+  --color-verdict-nogo: #B3261E;
+
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-parchment text-ink font-body antialiased;
+  font-size: 0.875rem; /* 14 px base (P10) */
+}
+
+/* Accessibility (P9): one visible focus style for every keyboard-reachable element. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  z-index: 50;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-parchment);
+  color: var(--color-navy);
+  border: 2px solid var(--color-brass);
+  border-radius: 0.25rem;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}

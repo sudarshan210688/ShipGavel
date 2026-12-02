@@ -1,0 +1,59 @@
+{
+  "name": "shipgavel",
+  "author": "Sudarshan Ramanujam",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "ShipGavel — browser-only release readiness assistant. Evidence in. Verdict out.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node scripts/copy-wasm.mjs && vite",
+    "build": "node scripts/copy-wasm.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "wasm": "node scripts/copy-wasm.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/source-serif-4": "5.3.1",
+    "@langchain/core": "1.5.1",
+    "@langchain/langgraph": "1.7.6",
+    "@litert-lm/core": "0.20.0",
+    "@radix-ui/react-alert-dialog": "1.2.1",
+    "@radix-ui/react-slot": "1.5.0",
+    "@radix-ui/react-tooltip": "1.4.1",
+    "@tanstack/react-table": "8.21.3",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "idb-keyval": "6.3.0",
+    "lucide-react": "1.86.0",
+    "papaparse": "5.7.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-dropzone": "20.2.1",
+    "react-router-dom": "7.18.7",
+    "sonner": "2.0.8",
+    "tailwind-merge": "3.7.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.7",
+    "@types/papaparse": "5.5.2",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "6.3.0",
+    "@webgpu/types": "0.1.74",
+    "fake-indexeddb": "6.2.8",
+    "jsdom": "31.0.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

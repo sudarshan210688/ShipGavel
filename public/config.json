@@ -1,0 +1,15 @@
+{
+  "llmChain": [
+    "gemma-4-E2B"
+  ],
+  "embedModel": "embeddinggemma-2-740m",
+  "modelSource": "hf",
+  "runtimeSource": "cdn",
+  "backendChain": [
+    "webgpu",
+    "cpu"
+  ],
+  "loadTimeoutMs": 180000,
+  "maxNumTokens": 8192,
+  "modelUrlOverrides": {}
+}
