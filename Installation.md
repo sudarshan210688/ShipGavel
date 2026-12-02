@@ -70,13 +70,7 @@ The Hearing page shows every bench's score for each question. If questions land 
 
 ## Offline mode (local folder or pendrive)
 
-1. **Build** (needs the internet once, for `npm install`):
-   ```
-   npm install
-   npm run build
-   ```
-   `npm run build` copies the LiteRT-LM runtime into `dist/wasm/` (8 files, about 116 MB). If the package is missing or not version 0.20.0 it stops with an error.
-2. **Get the model files** (once, on a machine with internet) from Hugging Face `litert-community`:
+1. **Get the model files** (once, on a machine with internet) from Hugging Face `litert-community`:
 
    | File | Size | Needed for |
    |---|---|---|
@@ -84,8 +78,14 @@ The Hearing page shows every bench's score for each question. If questions land 
    | `gemma-4-E2B-it-web.litertlm` | about 2.01 GB | default `llmChain` |
    | `gemma-4-E4B-it-web.litertlm` | about 2.97 GB | only if `llmChain` includes `gemma-4-E4B` |
 
-   The Loader page lists the exact file names it expects.
-3. **Put them in `dist\models\`** (create the folder). Check each file's size in Explorer (Properties) against the table: a partly copied file fails to load.
+   Download links: [EmbeddingGemma 2](https://huggingface.co/litert-community/embeddinggemma-2-740m-litert-lm/resolve/main/embeddinggemma-2-740m.litertlm) · [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it-web.litertlm). The Loader page lists the exact file names it expects.
+2. **Put them in `public\models\`** (create the folder). Check each file's size in Explorer (Properties) against the table: a partly copied file fails to load. `public/models/` is in `.gitignore`, so the files are never committed.
+3. **Build** (needs the internet once, for `npm install`):
+   ```
+   npm install
+   npm run build
+   ```
+   `npm run build` empties `dist/`, then builds the app, copies the LiteRT-LM runtime into `dist/wasm/` (8 files, about 116 MB) and copies everything in `public/` into `dist/` (so `public/models/` becomes `dist/models/`). If the runtime package is missing or not version 0.20.0 it stops with an error.
 4. **Serve `dist`** (any static server works; Python is built into most machines):
    ```
    cd dist
@@ -93,6 +93,8 @@ The Hearing page shows every bench's score for each question. If questions land 
    ```
    Open `http://localhost:8000`. Do not open `index.html` by double-clicking: WebGPU and the worker need `http://localhost`.
 5. **Network off.** On **Loader**, click **Offline preset** (the page reloads). The models load (automatically next time). Run **Network self-check** → `0 external requests`.
+
+**Rebuild after code changes:** `dist/` is a snapshot. After pulling or changing code, run `npm run build` again. Every build empties `dist/` and refills it, so keep the model files in `public\models\` (not only in `dist\models\`) — they are copied back automatically. A build with the models in place takes a little longer because it copies about 2.5 GB.
 
 **Pendrive:** copy the whole `dist` folder (app + `wasm/` + `models/`, about 2.7 GB with E2B) to the pendrive and run step 4 from the pendrive's `dist` folder. Use **exFAT** (recommended for large files; FAT32 also works because every model file is under its 4 GB per-file limit, but exFAT avoids surprises if a larger model is added). Reading 2.5 GB from a USB 2 stick takes noticeably longer than from an internal disk.
 

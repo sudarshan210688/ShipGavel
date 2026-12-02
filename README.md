@@ -80,6 +80,7 @@ ShipGavel can run with no network at all, from a local folder or a pendrive.
 - **Strict offline:** a missing model file stops with an error naming the file. Nothing is downloaded (no Hugging Face, no CDN). Set `VITE_ALLOW_NETWORK_FALLBACK=true` to allow a download instead.
 - **Load from files on this computer** (Loader): drop or choose the `.litertlm` files from any folder (one card per model). They are read directly, not copied into browser storage, so pick them again after a reload.
 - Local models are read from the folder each time (not copied into browser storage); when all files are there, they load automatically when the app opens.
+- Keep the model files in `public/models/` (git-ignored). Every `npm run build` empties `dist/` and copies them into `dist/models/` again, so rebuild after code changes without re-copying models.
 - **Network self-check** (Loader): lists every request the page and the AI worker made to anywhere other than this machine. An offline run shows **0 external requests**.
 
 Setup steps, sizes and the pendrive layout are in [Installation.md](Installation.md#offline-mode-local-folder-or-pendrive).
@@ -195,7 +196,7 @@ Changes are stored in this browser and win over `public/config.json` and `.env`.
 7. **Verdict** → **Ruling** card shows 2 items → **Export .md**, **Export .html**, **Save as PDF**. Open the .html with the network off; the PDF has the verdict, tables and the 2 items.
 8. **Settings** → Record threshold **0.99** → **Save**. On Hearing, ask a reworded question (*Is Payments ready to ship?*) → fresh answer, closest saved question shown with its score. **Reset all** afterwards.
 
-**Offline** (`npm run build`, models in `dist/models/`, see Installation.md):
+**Offline** (models in `public/models/`, then `npm run build` — the build copies them into `dist/models/`; see Installation.md):
 1. Network off. `cd dist && python -m http.server 8000` → open `http://localhost:8000`.
 2. **Loader** → **Offline preset** (or Settings → Offline preset → Save → Reload now). Models load automatically from `models/`.
 3. Repeat steps 2–7 above. **Loader** → **Run self-check** → **0 external requests**.
