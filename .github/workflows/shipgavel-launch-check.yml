@@ -1,0 +1,36 @@
+name: ShipGavel launch check
+'on':
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/shipgavel-launch-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.x
+      - run: npm ci
+      - run: npm test
+      - run: npm run build && node scripts/shipgavel-meta.mjs
+        env:
+          SHIPGAVEL_DOMAIN: shipgavel.example
+      - name: Check build output and local HTTP preview
+        run: |
+          set -euo pipefail
+          test -n "$(find dist/wasm -type f -size +0c -print -quit)"
+          grep -q 'https://shipgavel.example/brand/share.jpg' dist/index.html
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for file in index.html config.json samples/{requirements,tests,defects}.csv brand/{share.jpg,favicon.png,apple-touch-icon.png,welcome.css,welcome.js}; do
+            test -s "dist/$file"
+            curl --retry 5 --retry-connrefused --retry-delay 1 -fsS "http://127.0.0.1:4173/$file" | cmp - "dist/$file"
+          done
+      - run: npm audit --omit=dev --audit-level=high

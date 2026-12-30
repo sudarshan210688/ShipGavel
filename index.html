@@ -3,10 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="ShipGavel — browser-only release readiness assistant. Evidence in. Verdict out." />
-    <title>ShipGavel</title>
+    <title>ShipGavel | Release readiness for QA teams</title>
+    <meta name="description" content="Review requirements, tests and defects against release rules. Trace GO, CONDITIONAL GO and NO-GO decisions to evidence with local AI in your browser." />
+    <meta name="theme-color" content="#131416" />
+    <link rel="icon" type="image/png" href="/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ShipGavel" />
+    <meta property="og:title" content="ShipGavel | Would you ship with an 86.5% pass rate?" />
+    <meta property="og:description" content="Follow one critical defect through a sample release. See which rule blocks it and review the evidence in your browser." />
+    <meta property="og:image" content="/brand/share.jpg" />
+    <meta property="og:image:alt" content="ShipGavel release readiness with a copper gavel" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ShipGavel | Release readiness for QA teams" />
+    <meta name="twitter:description" content="Trace release decisions to test evidence and review open defects with local AI." />
+    <meta name="twitter:image" content="/brand/share.jpg" />
+    <link rel="stylesheet" href="/brand/welcome.css" />
+    <script defer src="/brand/welcome.js"></script>
   </head>
   <body>
+    <aside hidden id="sg-intro" aria-labelledby="sg-intro-title">
+      <div class="sg-wrap">
+        <div>
+          <p class="sg-tag"><img src="/brand/favicon.png" alt="" width="28" height="28" /> ShipGavel &nbsp; / &nbsp; First visit</p>
+          <h2 id="sg-intro-title">Would you ship with an 86.5% pass rate?</h2>
+          <p>Explore Northwind Pay R5 to see how one critical defect changes the verdict. Release rules decide the outcome. Local AI helps you review the evidence.</p>
+        </div>
+        <div class="sg-info">
+          <p><strong>About 2.5 GB on first load</strong></p>
+          <p>With the default settings, <b>Load models</b> downloads two models from Hugging Face. They run in your browser. The same browser profile can reuse them while cached.</p>
+          <p>Use desktop Chrome or Edge with WebGPU and enough free storage. Once ready, open <b>Filing → Load sample release</b>.</p>
+          <div class="sg-actions">
+            <button type="button" id="sg-continue">Continue to Loader</button>
+            <a href="https://github.com/sudarshan210688/ShipGavel/blob/main/ShipGavel-User-Manual.pdf" target="_blank" rel="noopener noreferrer">User guide ↗</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <noscript>Enable JavaScript to review a release in ShipGavel.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
